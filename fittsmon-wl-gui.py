@@ -685,6 +685,7 @@ class ZoneGridWidget(Gtk.Grid):
                     btn.set_label(self.ZONE_INFO[zone]['emoji'])
                     btn.get_style_context().add_class("zone")
                     btn.set_tooltip_text(zone)
+                    btn.get_accessible().set_name(zone)
                     btn.connect("clicked", self.on_zone_clicked, zone)
                     
                     self.buttons[zone] = btn
@@ -1357,7 +1358,7 @@ class FittsmonGUI:
             self.enter_leave_warning_box.hide()
         
         # GTK doesn't shrink a window when its content does
-        if had_warning and not (wheel_conflict or enter_leave_conflict):
+        if had_warning:
             self.window.resize(self.window.get_size()[0], 1)
     
     def on_monitor_changed(self, widget):
