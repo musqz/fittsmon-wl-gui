@@ -14,6 +14,6 @@ pkgbase = fittsmon-wl-gui
 	depends = xdg-utils
 	depends = fittsmon>=1.3.0
 	source = fittsmon-wl-gui-0.1.2.tar.gz::https://github.com/musqz/fittsmon-wl-gui/archive/refs/tags/v0.1.2.tar.gz
-	sha256sums = SKIP
+	sha256sums = 1748be6af51627e54f4431bff1c02a1de4aadef8628c62e3146bcbe82508386a
 
 pkgname = fittsmon-wl-gui
