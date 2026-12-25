@@ -754,7 +754,7 @@ class HelpDialog(Gtk.Dialog):
         about_label.set_markup(
             '<big><b>fittsmon-wl-gui</b></big> v{version}\n'
             '<a href="https://github.com/musqz/fittsmon-wl-gui">github.com/musqz/fittsmon-wl-gui</a>\n'
-            'musqz · MIT'.format(version=GLib.markup_escape_text(_VERSION))
+            'musqz · GPL-3.0-or-later'.format(version=GLib.markup_escape_text(_VERSION))
         )
         about_label.set_justify(Gtk.Justification.CENTER)
         about_label.set_selectable(True)
