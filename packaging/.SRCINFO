@@ -1,6 +1,6 @@
 pkgbase = fittsmon-wl-gui
 	pkgdesc = GTK3 GUI to configure fittsmon-wl screen-corner hotspots on Wayland
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/musqz/fittsmon-wl-gui
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = fittsmon-wl-gui
 	depends = wlr-randr
 	depends = xdg-utils
 	depends = fittsmon>=1.3.0
-	source = fittsmon-wl-gui-0.1.1.tar.gz::https://github.com/musqz/fittsmon-wl-gui/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = 17c4da1e51be4974f38d59660eddf3fd5481e8e7adb6b998c1b734f420e27964
+	source = fittsmon-wl-gui-0.1.2.tar.gz::https://github.com/musqz/fittsmon-wl-gui/archive/refs/tags/v0.1.2.tar.gz
+	sha256sums = SKIP
 
 pkgname = fittsmon-wl-gui
