@@ -659,8 +659,8 @@ class ZoneGridWidget(Gtk.Grid):
     
     def __init__(self, zones, callback):
         Gtk.Grid.__init__(self)
-        self.set_column_spacing(8)
-        self.set_row_spacing(8)
+        self.set_column_spacing(4)
+        self.set_row_spacing(4)
         self.set_halign(Gtk.Align.CENTER)
         
         self.zones = zones
@@ -681,8 +681,9 @@ class ZoneGridWidget(Gtk.Grid):
                 
                 if zone:
                     btn = Gtk.Button()
-                    btn.set_size_request(60, 60)
-                    btn.set_label(f"{self.ZONE_INFO[zone]['emoji']}\n{zone.replace('Center', 'C').replace('Left', 'L').replace('Right', 'R')}")
+                    btn.set_size_request(44, 32)
+                    btn.set_label(self.ZONE_INFO[zone]['emoji'])
+                    btn.get_style_context().add_class("zone")
                     btn.set_tooltip_text(zone)
                     btn.connect("clicked", self.on_zone_clicked, zone)
                     
@@ -1050,6 +1051,10 @@ class FittsmonGUI:
     def setup_styles(self):
         css_provider = Gtk.CssProvider()
         css = """
+        .zone {
+            padding: 0;
+            font-size: 15px;
+        }
         .zone-active {
             background-image: none;
             background-color: #2196F3;
@@ -1089,7 +1094,6 @@ class FittsmonGUI:
     def setup_gui(self):
         self.window = Gtk.Window(type=Gtk.WindowType.TOPLEVEL)
         self.window.set_title(_('window_title'))
-        self.window.set_default_size(850, 850)
         self.window.set_position(Gtk.WindowPosition.CENTER)
         self.window.connect("delete-event", self.on_window_close)
         
@@ -1098,28 +1102,29 @@ class FittsmonGUI:
         except:
             pass
         
-        main_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=15)
-        main_box.set_margin_top(15)
-        main_box.set_margin_bottom(15)
-        main_box.set_margin_start(15)
-        main_box.set_margin_end(15)
+        main_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        main_box.set_margin_top(8)
+        main_box.set_margin_bottom(8)
+        main_box.set_margin_start(8)
+        main_box.set_margin_end(8)
         self.window.add(main_box)
         
         # Title with help button
-        title_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        title_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         
         title = Gtk.Label()
         title.set_markup(f"<big><b>{_('app_title')}</b></big>\n<small>{_('app_subtitle')}</small>")
         title_box.pack_start(title, True, True, 0)
         
         help_btn = Gtk.Button(label=_('help'))
+        help_btn.set_valign(Gtk.Align.CENTER)
         help_btn.connect("clicked", self.on_help_clicked)
         title_box.pack_end(help_btn, False, False, 0)
         
         main_box.pack_start(title_box, False, False, 0)
         
         # Status with spinner
-        status_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        status_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         status_box.set_halign(Gtk.Align.CENTER)
         
         self.spinner = Gtk.Spinner()
@@ -1127,6 +1132,7 @@ class FittsmonGUI:
         
         self.status_label = Gtk.Label()
         self.status_label.set_line_wrap(True)
+        self.status_label.set_max_width_chars(40)
         status_box.pack_start(self.status_label, False, False, 0)
 
         if self.pending_status is not None:
@@ -1140,7 +1146,7 @@ class FittsmonGUI:
         main_box.pack_start(Gtk.Separator(), False, False, 0)
         
         # Monitor selection
-        mon_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        mon_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         mon_box.pack_start(Gtk.Label(label=_('monitor')), False, False, 0)
         self.monitor_combo = Gtk.ComboBoxText()
         for monitor in self.monitors:
@@ -1164,7 +1170,7 @@ class FittsmonGUI:
         main_box.pack_start(Gtk.Separator(), False, False, 0)
         
         # Event selection
-        event_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        event_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         event_box.pack_start(Gtk.Label(label=_('event')), False, False, 0)
         self.event_combo = Gtk.ComboBoxText()
         for event in self.events:
@@ -1178,6 +1184,7 @@ class FittsmonGUI:
         # Event info
         self.info_label = Gtk.Label()
         self.info_label.set_line_wrap(True)
+        self.info_label.set_max_width_chars(40)
         self.info_label.set_halign(Gtk.Align.START)
         main_box.pack_start(self.info_label, False, False, 0)
         
@@ -1186,15 +1193,18 @@ class FittsmonGUI:
         cmd_label.set_halign(Gtk.Align.START)
         main_box.pack_start(cmd_label, False, False, 0)
         self.command_entry = Gtk.Entry()
+        self.command_entry.set_width_chars(38)
         self.command_entry.set_placeholder_text(_('command_placeholder'))
         self.command_entry.connect("changed", self.on_command_changed)
         main_box.pack_start(self.command_entry, False, False, 0)
         
         # Warning box (wheel conflicts)
-        self.warning_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        self.warning_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         self.warning_label = Gtk.Label()
         self.warning_label.set_line_wrap(True)
+        self.warning_label.set_max_width_chars(40)
         self.warning_label.set_halign(Gtk.Align.START)
+        self.warning_label.set_xalign(0)
         self.warning_box.pack_start(self.warning_label, False, False, 0)
         
         self.auto_clear_btn = Gtk.Button(label=_('clear_conflict'))
@@ -1208,14 +1218,16 @@ class FittsmonGUI:
         
         self.enter_leave_warning_label = Gtk.Label()
         self.enter_leave_warning_label.set_line_wrap(True)
+        self.enter_leave_warning_label.set_max_width_chars(40)
         self.enter_leave_warning_label.set_halign(Gtk.Align.START)
+        self.enter_leave_warning_label.set_xalign(0)
         self.enter_leave_warning_box.pack_start(self.enter_leave_warning_label, False, False, 0)
         main_box.pack_start(self.enter_leave_warning_box, False, False, 0)
         
         self.update_command_display()
         
         # Action buttons
-        action_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        action_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         
         self.test_btn = Gtk.Button(label=_('test'))
         self.test_btn.connect("clicked", self.on_test_clicked)
@@ -1227,23 +1239,21 @@ class FittsmonGUI:
         main_box.pack_start(action_box, False, False, 0)
         
         # Hotspot toggle
-        hotspot_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        hotspot_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         self.hotspot_toggle_btn = Gtk.ToggleButton(label=_('show_hotspots'))
         self.hotspot_toggle_btn.connect("clicked", self.on_hotspot_toggled)
         hotspot_box.pack_start(self.hotspot_toggle_btn, True, True, 0)
         main_box.pack_start(hotspot_box, False, False, 0)
         
         # Save & Restart
-        sr_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        sr_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         
         self.save_btn = Gtk.Button(label=_('save'))
-        self.save_btn.set_size_request(-1, 40)
         self.save_btn.get_style_context().add_class("suggested-action")
         self.save_btn.connect("clicked", self.on_save_clicked)
         sr_box.pack_start(self.save_btn, True, True, 0)
         
         self.restart_btn = Gtk.Button(label=_('restart'))
-        self.restart_btn.set_size_request(-1, 40)
         self.restart_btn.get_style_context().add_class("destructive-action")
         self.restart_btn.connect("clicked", self.on_restart_clicked)
         sr_box.pack_start(self.restart_btn, True, True, 0)
@@ -1309,6 +1319,7 @@ class FittsmonGUI:
         self.show_conflict_warnings()
     
     def show_conflict_warnings(self):
+        had_warning = self.warning_box.get_visible() or self.enter_leave_warning_box.get_visible()
         wheel_conflict = self.check_wheel_conflict(self.current_event)
         
         if wheel_conflict:
@@ -1343,6 +1354,10 @@ class FittsmonGUI:
             self.enter_leave_warning_box.show_all()
         else:
             self.enter_leave_warning_box.hide()
+        
+        # GTK doesn't shrink a window when its content does
+        if had_warning and not (wheel_conflict or enter_leave_conflict):
+            self.window.resize(self.window.get_size()[0], 1)
     
     def on_monitor_changed(self, widget):
         idx = self.monitor_combo.get_active()
