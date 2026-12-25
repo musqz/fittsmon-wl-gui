@@ -1224,8 +1224,6 @@ class FittsmonGUI:
         self.enter_leave_warning_box.pack_start(self.enter_leave_warning_label, False, False, 0)
         main_box.pack_start(self.enter_leave_warning_box, False, False, 0)
         
-        self.update_command_display()
-        
         # Action buttons
         action_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         
@@ -1259,9 +1257,12 @@ class FittsmonGUI:
         sr_box.pack_start(self.restart_btn, True, True, 0)
         main_box.pack_start(sr_box, False, False, 0)
         
-        self.window.show_all()
+        # mapping the window with the warnings visible would reserve their height
+        main_box.show_all()
         self.warning_box.hide()
         self.enter_leave_warning_box.hide()
+        self.update_command_display()
+        self.window.show()
     
     def on_window_close(self, widget, event):
         print("[GUI] Window close requested")
