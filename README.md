@@ -5,6 +5,8 @@ For X11 use [fittsmon-gui](https://github.com/musqz/fittsmon-gui).
 
 Based on fittsmon-gui.
 
+![fittsmon-wl-gui](images/preview.png)
+
 ## Requirements
 - `fittsmon-wl`, `wlr-randr`, `python-gobject`, `gtk3`, `gtk-layer-shell`
 
